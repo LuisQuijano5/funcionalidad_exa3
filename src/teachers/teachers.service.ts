@@ -11,7 +11,7 @@ export class TeachersService {
 
     let query = this.supabase.client
       .from('teachers_with_stats')
-      .select('*', { count: 'exact' }); 
+      .select('*', { count: 'exact' });
 
     if (search) {
       query = query.ilike('name', `%${search}%`);
@@ -25,6 +25,18 @@ export class TeachersService {
     if (error) throw new InternalServerErrorException(error.message);
 
     return { data, total: count, page, limit };
+  }
+
+  async findOne(id: string) {
+    const { data, error } = await this.supabase.client
+      .from('teachers_with_stats')
+      .select('*')
+      .eq('id', id)
+      .single(); 
+
+    if (error) throw new InternalServerErrorException(error.message);
+
+    return data;
   }
 
   async findEvaluations(teacherId: string, page: number, limit: number) {
