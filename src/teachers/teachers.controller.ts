@@ -17,6 +17,11 @@ export class TeachersController {
     return this.teachersService.findAll(page, limit, search, department);
   }
 
+  @Get(':id')
+  getTeacherById(@Param('id') id: string) {
+    return this.teachersService.findOne(id);
+  }
+
   @Get(':id/evaluations')
   getTeacherEvaluations(
     @Param('id') teacherId: string,
